@@ -334,13 +334,26 @@ uint32_t COM_cfg_read(uint32_t rAddr, uint8_t *buf, uint32_t len)
     return Eeprom_Read(EEPROM_COM_BASE, rAddr, buf, len, EEPROM_COM_SIZE);
 }
 
-/** @brief BOOT 配置分区写 */
+/** @brief ASW 故障计数分区写 */
+uint32_t ASW_FAULT_write(uint32_t wAddr, uint8_t *data, uint32_t len)
+{
+    if (PSW_EEPROM_ASW_BLOCKED()) { return 0u; }
+    return Eeprom_Write(EEPROM_ASW_FAULT_BASE, wAddr, data, len, EEPROM_ASW_FAULT_SIZE);
+}
+/** @brief ASW 故障计数分区读 */
+uint32_t ASW_FAULT_read(uint32_t rAddr, uint8_t *buf, uint32_t len)
+{
+    if (PSW_EEPROM_ASW_BLOCKED()) { return 0u; }
+    return Eeprom_Read(EEPROM_ASW_FAULT_BASE, rAddr, buf, len, EEPROM_ASW_FAULT_SIZE);
+}
+
+/** @brief BOOT 配置分区写 (32 B, 升级相关参数) */
 uint32_t BOOT_cfg_write(uint32_t wAddr, uint8_t *data, uint32_t len)
 {
     if (PSW_EEPROM_ASW_BLOCKED()) { return 0u; }
     return Eeprom_Write(EEPROM_BOOT_BASE, wAddr, data, len, EEPROM_BOOT_SIZE);
 }
-/** @brief BOOT 配置分区读 */
+/** @brief BOOT 配置分区读 (32 B) */
 uint32_t BOOT_cfg_read(uint32_t rAddr, uint8_t *buf, uint32_t len)
 {
     if (PSW_EEPROM_ASW_BLOCKED()) { return 0u; }

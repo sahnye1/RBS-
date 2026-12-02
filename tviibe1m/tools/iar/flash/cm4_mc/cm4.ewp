@@ -1485,12 +1485,6 @@
             <file>
                 <name>$PROJ_DIR$\..\..\..\..\src\PSW\Drive\eeprom.h</name>
               </file>
-              <file>
-                  <name>$PROJ_DIR$\..\..\..\..\src\PSW\psw_log.c</name>
-              </file>
-              <file>
-                  <name>$PROJ_DIR$\..\..\..\..\src\PSW\psw_log.h</name>
-            </file>
             <file>
                 <name>$PROJ_DIR$\..\..\..\..\src\PSW\Drive\gpio.c</name>
             </file>

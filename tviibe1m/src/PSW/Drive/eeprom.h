@@ -23,29 +23,28 @@
 #define EEPROM_TOTAL_SIZE   512u
 
 /* ========================================================================== */
-/*  分区布局                                                                    */
+/*  分区布局 (512 B)                                                            */
 /* ========================================================================== */
-/*     ERR_CODE 0x0000   128 B   |   ASW      0x0080   128 B                   */
-/*     PSW      0x0100    32 B   |   COM      0x0120    32 B                   */
-/*     BOOT     0x0140    32 B   |   保留     0x0160   160 B (未分配)           */
+/*     ERR_CODE      0x0000   128 B   |   ASW            0x0080   128 B         */
+/*     ASW故障计数    0x0100   128 B   |   PSW            0x0180    32 B         */
+/*     COM           0x01A0    32 B   |   BOOT           0x01C0    32 B         */
+/*     保留          0x01E0    32 B   |                                          */
 /*                                                                            */
-/*  @note  各区起始与长度均为 16 B 页的整数倍 (不跨页); 已用 0x0000~0x015F      */
+/*  @note  各区起始与长度均为 16 B 页的整数倍 (不跨页); 已用 0x0000~0x01DF      */
 /*         各区相对地址上限 = 本区 SIZE, 越界即置 PSWfErrEEpromOutBnd          */
 #define EEPROM_ERR_CODE_BASE     0x0000u
 #define EEPROM_ERR_CODE_SIZE     128u
 #define EEPROM_ASW_BASE          0x0080u
 #define EEPROM_ASW_SIZE          128u
 #define EEPROM_ASW_CFG_SIZE      128u    /* = ASW_SIZE */
-#define EEPROM_PSW_BASE          0x0100u
+#define EEPROM_ASW_FAULT_BASE    0x0100u    /* ASW 故障计数 128 B (结构由 ASW 定义) */
+#define EEPROM_ASW_FAULT_SIZE    128u
+#define EEPROM_PSW_BASE          0x0180u
 #define EEPROM_PSW_SIZE          32u
-#define EEPROM_COM_BASE          0x0120u
+#define EEPROM_COM_BASE          0x01A0u
 #define EEPROM_COM_SIZE          32u
-#define EEPROM_BOOT_BASE         0x0140u
+#define EEPROM_BOOT_BASE         0x01C0u
 #define EEPROM_BOOT_SIZE         32u
-#define EEPROM_LOG_BASE          0x0160u    /* 系统健康统计 (复位原因/运行时长/质量指标) 32 B */
-#define EEPROM_LOG_SIZE          32u
-#define EEPROM_ERRLOG_BASE       0x0180u    /* 底层错误日志 8 条 × 8 B = 64 B */
-#define EEPROM_ERRLOG_SIZE       64u
 
 /* ========================================================================== */
 /*  Low-Level API — 原始字节/页操作                                              */
