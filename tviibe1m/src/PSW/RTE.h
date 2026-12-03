@@ -411,11 +411,7 @@ extern void  InValActX4_16(uint16_t period, uint16_t htime);//X4_16端进气阀�
 extern void OutValActX2_16(uint16_t period, uint16_t htime);//X2_16端排气阀动作函数 fact:0.1 unit: ms
 
 extern void RelayCtrl(uint8_t state);//继电器控制函数 0:off 1:on
-
 extern void UBCtrl(uint8_t state);   //UB电压控制函数 0:off 1:on
-
-extern void Pre5vEnCtrl(uint8_t state);   //5v压力传感器使能函数 0:off 1:on
-
 /* 
  * 功能: can过滤ID列表配置
  * 参数:
@@ -493,7 +489,24 @@ extern uint32_t ERR_CODE_write(uint32_t writeAddr, uint8_t *writeData, uint32_t 
  * 返回：0 - 读取失败; 0xFFFFFFFF - 读取的数据区为空; 其他 - 读取的数据的字节数;
  */
 extern uint32_t ERR_CODE_read(uint32_t readAddr, uint8_t* readBufferPtr, uint32_t dataLen);
-
+/*
+ * 功能：故障码计数写入EEPROM
+ * 参数：
+ *     writeAddr：写入的相对地址，单位为字节，范围为[0 ~ 127]
+ *     writeData：写入的数据
+ *     dataLen：写入的数据的字节数，writeAddr + dataLen < 128
+ * 返回：0 - 写入失败; 其他 - 写入数据的字节数;
+ */
+extern uint32_t ERR_count_write(uint32_t writeAddr, uint8_t *writeData, uint32_t dataLen);
+/*
+ * 功能：从EEPROM中读取故障码计数
+ * 参数：
+ *     readAddr：读取的相对地址，单位为字节，范围为[0 ~ 127]
+ *     readBufferPtr：回参，读取数据的buffer
+ *     dataLen：需要读取的数据的字节数，readAddr + dataLen < 128
+ * 返回：0 - 读取失败; 0xFFFFFFFF - 读取的数据区为空; 其他 - 读取的数据的字节数;
+ */
+extern uint32_t ERR_count_read(uint32_t readAddr, uint8_t* readBufferPtr, uint32_t dataLen);
 /*
  * 功能：应用层配置参数写入flash
  * 参数：

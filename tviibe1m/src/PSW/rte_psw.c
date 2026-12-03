@@ -239,7 +239,7 @@ int8_t Xn_pin_StaGet(uint8_t xNum, uint8_t xPin) { return Gpio_Xn_pin_StaGet(xNu
 /* RTEPSW_Version 属 RTE.h 的 "form PSW" 变量 → 由 PSW 库侧定义 (RTE.c 中不再定义, 避免符号重复)
  * 格式: BCD {层标识01, 年低位, 月, 日, 当天第N次}, 如 {0x01,0x26,0x09,0x23,0x01} = 2026-09-23 第1次
  * ⚠ 静态初值与 RtePsw_VersionInit() 必须保持一致 (Init 在 cmn.c 启动时调用, 会覆盖静态初值) */
-uint8_t RTEPSW_Version[5] = {0x01u, 0x26u, 0x11u, 0x23u, 0x01u};
+uint8_t RTEPSW_Version[5] = {0x01u, 0x26u, 0x12u, 0x03u, 0x01u};
 
 /** @brief 初始化 RTEPSW_Version (BCD 码 {底层01, 年低位, 月, 日, 当天第N次})
  *  @note  定义在本文件 (PSW 库侧); 每次修改底层工程按当天日期更新,
@@ -250,7 +250,7 @@ void RtePsw_VersionInit(void)
     RTEPSW_Version[0] = 0x01u;   /* 底层01*/
     RTEPSW_Version[1] = 0x26u;   /* 年低位 26 → 2026 */
     RTEPSW_Version[2] = 0x10u;   /* 月  */
-    RTEPSW_Version[3] = 0x23u;   /* 日  */
+    RTEPSW_Version[3] = 0x03u;   /* 日  */
     RTEPSW_Version[4] = 0x01u;   /* 当天第 1 次修改 */
 }
 
@@ -334,17 +334,17 @@ uint32_t COM_cfg_read(uint32_t rAddr, uint8_t *buf, uint32_t len)
     return Eeprom_Read(EEPROM_COM_BASE, rAddr, buf, len, EEPROM_COM_SIZE);
 }
 
-/** @brief ASW 故障计数分区写 */
-uint32_t ASW_FAULT_write(uint32_t wAddr, uint8_t *data, uint32_t len)
+/** @brief 故障码计数分区写 (128 B, 结构由 ASW 定义) */
+uint32_t ERR_count_write(uint32_t wAddr, uint8_t *data, uint32_t len)
 {
     if (PSW_EEPROM_ASW_BLOCKED()) { return 0u; }
-    return Eeprom_Write(EEPROM_ASW_FAULT_BASE, wAddr, data, len, EEPROM_ASW_FAULT_SIZE);
+    return Eeprom_Write(EEPROM_ERR_COUNT_BASE, wAddr, data, len, EEPROM_ERR_COUNT_SIZE);
 }
-/** @brief ASW 故障计数分区读 */
-uint32_t ASW_FAULT_read(uint32_t rAddr, uint8_t *buf, uint32_t len)
+/** @brief 故障码计数分区读 (128 B) */
+uint32_t ERR_count_read(uint32_t rAddr, uint8_t *buf, uint32_t len)
 {
     if (PSW_EEPROM_ASW_BLOCKED()) { return 0u; }
-    return Eeprom_Read(EEPROM_ASW_FAULT_BASE, rAddr, buf, len, EEPROM_ASW_FAULT_SIZE);
+    return Eeprom_Read(EEPROM_ERR_COUNT_BASE, rAddr, buf, len, EEPROM_ERR_COUNT_SIZE);
 }
 
 /** @brief BOOT 配置分区写 (32 B, 升级相关参数) */

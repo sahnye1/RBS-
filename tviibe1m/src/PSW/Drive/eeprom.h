@@ -26,7 +26,7 @@
 /*  分区布局 (512 B)                                                            */
 /* ========================================================================== */
 /*     ERR_CODE      0x0000   128 B   |   ASW            0x0080   128 B         */
-/*     ASW故障计数    0x0100   128 B   |   PSW            0x0180    32 B         */
+/*     故障码计数    0x0100   128 B   |   PSW            0x0180    32 B         */
 /*     COM           0x01A0    32 B   |   BOOT           0x01C0    32 B         */
 /*     保留          0x01E0    32 B   |                                          */
 /*                                                                            */
@@ -37,8 +37,8 @@
 #define EEPROM_ASW_BASE          0x0080u
 #define EEPROM_ASW_SIZE          128u
 #define EEPROM_ASW_CFG_SIZE      128u    /* = ASW_SIZE */
-#define EEPROM_ASW_FAULT_BASE    0x0100u    /* ASW 故障计数 128 B (结构由 ASW 定义) */
-#define EEPROM_ASW_FAULT_SIZE    128u
+#define EEPROM_ERR_COUNT_BASE    0x0100u    /* 故障码计数 128 B (结构由 ASW 定义) */
+#define EEPROM_ERR_COUNT_SIZE    128u
 #define EEPROM_PSW_BASE          0x0180u
 #define EEPROM_PSW_SIZE          32u
 #define EEPROM_COM_BASE          0x01A0u
